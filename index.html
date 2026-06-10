@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Docente: Casos Reales de Validación con Google Forms</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a',
+                        secondary: '#3b82f6',
+                        accounting: '#0284c7',
+                        law: '#991b1b',
+                        environmental: '#166534',
+                        nursing: '#0f766e',
+                        basic: '#16a34a',
+                        intermediate: '#ca8a04',
+                        advanced: '#dc2626'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .rubric-table th, .rubric-table td { border: 1px solid #e2e8f0; padding: 0.75rem; text-align: left; }
+        .rubric-table th { background-color: #f1f5f9; font-weight: 600; color: #334155; }
+        .rubric-table tr:nth-child(even) { background-color: #f8fafc; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-primary text-white py-16 px-6 shadow-xl border-b-4 border-secondary relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <span class="bg-secondary/20 text-blue-200 text-sm font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-4 inline-block border border-blue-400/30">Metodología de Casos Reales</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight">Validación de Mercado <br/><span class="text-secondary">con Google Forms</span></h1>
+            <p class="text-xl text-slate-300 max-w-3xl leading-relaxed mb-8">Una colección inmersiva de retos empresariales actuales. Diseñada para que los estudiantes universitarios apliquen investigación de mercado solucionando problemas reales de su profesión.</p>
+            
+            <div class="flex flex-wrap gap-3">
+                <a href="#contabilidad" class="bg-slate-800 hover:bg-accounting hover:text-white px-5 py-2.5 rounded-lg transition-all duration-300 text-slate-200 font-semibold border border-slate-700 hover:border-accounting shadow-sm"><i class="fas fa-calculator mr-2"></i>Contabilidad</a>
+                <a href="#derecho" class="bg-slate-800 hover:bg-law hover:text-white px-5 py-2.5 rounded-lg transition-all duration-300 text-slate-200 font-semibold border border-slate-700 hover:border-law shadow-sm"><i class="fas fa-balance-scale mr-2"></i>Derecho</a>
+                <a href="#ambiental" class="bg-slate-800 hover:bg-environmental hover:text-white px-5 py-2.5 rounded-lg transition-all duration-300 text-slate-200 font-semibold border border-slate-700 hover:border-environmental shadow-sm"><i class="fas fa-leaf mr-2"></i>Ing. Ambiental</a>
+                <a href="#enfermeria" class="bg-slate-800 hover:bg-nursing hover:text-white px-5 py-2.5 rounded-lg transition-all duration-300 text-slate-200 font-semibold border border-slate-700 hover:border-nursing shadow-sm"><i class="fas fa-user-nurse mr-2"></i>Enfermería</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto py-12 px-6">
+        
+        <!-- Intro & Methodology -->
+        <section class="mb-16 bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i>¿Cómo usar esta guía en clase?</h2>
+            <p class="mb-6 text-slate-600 text-lg">Los casos están planteados como <strong>juegos de rol (role-play)</strong>. El estudiante asume el rol de un consultor o emprendedor que debe validar una hipótesis de negocio antes de invertir dinero. Pida a los alumnos que distribuyan los formularios en grupos reales de WhatsApp, LinkedIn o Facebook afines al público objetivo.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-5 border-t-4 border-basic bg-slate-50 rounded-b-xl shadow-sm">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-basic text-white p-2 rounded-lg mr-3"><i class="fas fa-seedling"></i></span>
+                        <h3 class="font-bold text-slate-800 text-lg">Nivel Básico</h3>
+                    </div>
+                    <p class="text-sm text-slate-600">Validación de ideas iniciales (B2C). Uso de preguntas cerradas, casillas de verificación y escalas simples. Ideal para introducir al alumno en el diseño de encuestas.</p>
+                </div>
+                <div class="p-5 border-t-4 border-intermediate bg-slate-50 rounded-b-xl shadow-sm">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-intermediate text-white p-2 rounded-lg mr-3"><i class="fas fa-code-branch"></i></span>
+                        <h3 class="font-bold text-slate-800 text-lg">Nivel Intermedio</h3>
+                    </div>
+                    <p class="text-sm text-slate-600">Enfoque en segmentación. Exige dominar las <strong>Secciones lógicas</strong> de Forms (saltos condicionales según respuesta) para crear "Caminos" personalizados en la encuesta.</p>
+                </div>
+                <div class="p-5 border-t-4 border-advanced bg-slate-50 rounded-b-xl shadow-sm">
+                    <div class="flex items-center mb-3">
+                        <span class="bg-advanced text-white p-2 rounded-lg mr-3"><i class="fas fa-chart-line"></i></span>
+                        <h3 class="font-bold text-slate-800 text-lg">Nivel Avanzado</h3>
+                    </div>
+                    <p class="text-sm text-slate-600">Consultoría B2B y Auditorías. Uso intensivo de <strong>Cuadrículas complejas, validación de datos (Regex)</strong> y recopilación de documentos. Simula instrumentos profesionales.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTABILIDAD ================= -->
+        <section id="contabilidad" class="mb-24 pt-8">
+            <div class="flex items-center mb-10 border-b-2 border-slate-200 pb-4">
+                <div class="bg-accounting/10 p-4 rounded-xl mr-5">
+                    <i class="fas fa-calculator text-4xl text-accounting"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900">Contabilidad y Finanzas</h2>
+                    <p class="text-slate-500 mt-1">Nuevos modelos de negocio contable y digitalización.</p>
+                </div>
+            </div>
+            
+            <div class="space-y-10">
+                <!-- Contabilidad: Básico -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden">
+                    <div class="border-b border-slate-100 px-8 py-5 flex justify-between items-center bg-slate-50">
+                        <h3 class="text-xl font-bold text-slate-800">1. Servicio contable para Nómadas Digitales y Freelancers</h3>
+                        <span class="bg-basic/10 text-basic border border-basic/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Básico</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-2 space-y-6">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-briefcase text-accounting mr-2"></i>Contexto Real</h4>
+                                    <p class="text-slate-600 leading-relaxed">Estás diseñando "TechConta", un estudio contable 100% digital. Has notado que diseñadores, programadores freelance y nómadas digitales ganan bien, pero sufren de ansiedad al declarar impuestos o emitir recibos por honorarios internacionales, ya que la contabilidad tradicional no entiende sus plataformas (Upwork, PayPal, Cripto).</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-bullseye text-accounting mr-2"></i>Misión del Alumno</h4>
+                                    <p class="text-slate-600 leading-relaxed">Crear un formulario ágil para descubrir cuáles son las mayores confusiones fiscales de los freelancers y validar si pagarían una suscripción mensual plana (tipo Netflix) por tener su contabilidad resuelta.</p>
+                                </div>
+                                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-3">Requisitos de Diseño (Forms)</h4>
+                                    <ul class="list-disc pl-5 text-slate-700 space-y-2">
+                                        <li><strong>Volumen:</strong> 8 a 10 preguntas. Máximo 2 minutos de llenado.</li>
+                                        <li><strong>Técnica:</strong> Usar <strong>Casillas</strong> para "Plataformas de cobro usadas" y <strong>Escala lineal</strong> para medir "Nivel de estrés al declarar impuestos".</li>
+                                        <li><strong>Muestra:</strong> 15 freelancers, creadores de contenido o profesionales independientes.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
+                                    <h4 class="font-bold text-blue-900 mb-2"><i class="fas fa-lightbulb mr-2 text-blue-600"></i>Tip Docente</h4>
+                                    <p class="text-sm text-blue-800">El error común es hacer preguntas aburridas. Motive a los alumnos a usar un título atractivo en el Form, como: <em>"¿Los impuestos te quitan el sueño? Ayúdanos a crear la solución"</em>.</p>
+                                </div>
+                                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 text-slate-300">
+                                    <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider"><i class="fas fa-pen-square mr-2"></i>Ejemplo de Pregunta</h4>
+                                    <p class="text-sm italic mb-2">"¿Cómo gestionas actualmente tus ingresos como independiente?"</p>
+                                    <ul class="text-sm space-y-1 pl-2 border-l-2 border-slate-600">
+                                        <li>🔘 Uso Excel y rezo para que todo cuadre.</li>
+                                        <li>🔘 Tengo un contador tradicional.</li>
+                                        <li>🔘 Uso software (QuickBooks, Alegra).</li>
+                                        <li>🔘 Aún no declaro nada (informal).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contabilidad: Intermedio -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden">
+                    <div class="border-b border-slate-100 px-8 py-5 flex justify-between items-center bg-slate-50">
+                        <h3 class="text-xl font-bold text-slate-800">2. Diagnóstico de Miedo a la Facturación Electrónica en Mypes</h3>
+                        <span class="bg-intermediate/10 text-intermediate border border-intermediate/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Intermedio</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-2 space-y-6">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-briefcase text-accounting mr-2"></i>Contexto Real</h4>
+                                    <p class="text-slate-600 leading-relaxed">El gobierno está obligando a las bodegas y pequeños comercios a usar Facturación Electrónica. Muchos emprendedores se resisten por miedo a la tecnología o por temor a que el ente recaudador (SUNAT/AFIP/SAT) los fiscalice más. Quieres vender un servicio de "Acompañamiento e Implementación de Software de Caja".</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-bullseye text-accounting mr-2"></i>Misión del Alumno</h4>
+                                    <p class="text-slate-600 leading-relaxed">Mapear por qué los comerciantes rechazan la digitalización y separar a los usuarios encuestados creando rutas lógicas en el formulario.</p>
+                                </div>
+                                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-3">Requisitos de Diseño (Forms)</h4>
+                                    <ul class="list-disc pl-5 text-slate-700 space-y-2">
+                                        <li><strong>Lógica Condicional:</strong> Crear una pregunta clave: <em>"¿Ya emites comprobantes electrónicos?"</em>. Configurar <strong>"Ir a la sección según respuesta"</strong>.</li>
+                                        <li><strong>Ruta A (Sí):</strong> Preguntar qué software usan, cuánto pagan y de qué se quejan (lentitud, caídas).</li>
+                                        <li><strong>Ruta B (No):</strong> Preguntar las razones (es caro, no entiendo, miedo a los impuestos).</li>
+                                        <li><strong>Muestra:</strong> 20 dueños de pequeños negocios reales.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
+                                    <h4 class="font-bold text-blue-900 mb-2"><i class="fas fa-lightbulb mr-2 text-blue-600"></i>Tip Docente</h4>
+                                    <p class="text-sm text-blue-800">Evalúe estrictamente que la función de salto de sección no tenga errores (ej. que la Ruta B no termine accidentalmente rebotando a las preguntas de la Ruta A por no configurar el 'Enviar formulario').</p>
+                                </div>
+                                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 text-slate-300">
+                                    <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider"><i class="fas fa-sitemap mr-2"></i>Estructura Lógica</h4>
+                                    <p class="text-sm mb-2 text-slate-400">Pregunta Detonante:</p>
+                                    <div class="border border-slate-600 rounded p-2 text-sm bg-slate-900">
+                                        <p>¿Emite facturas electrónicas?</p>
+                                        <p class="text-green-400 mt-1">🔘 SÍ → Salta a Secc. 2 (Usabilidad)</p>
+                                        <p class="text-red-400">🔘 NO → Salta a Secc. 3 (Objeciones)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contabilidad: Avanzado -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden">
+                    <div class="border-b border-slate-100 px-8 py-5 flex justify-between items-center bg-slate-50">
+                        <h3 class="text-xl font-bold text-slate-800">3. "Health-Check" Financiero para captación de clientes B2B</h3>
+                        <span class="bg-advanced/10 text-advanced border border-advanced/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Avanzado</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-2 space-y-6">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-briefcase text-accounting mr-2"></i>Contexto Real</h4>
+                                    <p class="text-slate-600 leading-relaxed">Tu firma de auditoría quiere dejar de vender diciendo "hacemos contabilidad" y empezar a vender "tranquilidad". Vas a lanzar un Formulario que funciona como un "Autodiagnóstico de Riesgo Fiscal Gratuito" para gerentes de PYMES. A cambio de sus datos y evaluar su empresa, les entregarás su nivel de riesgo (Bajo, Medio, Alto).</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-bullseye text-accounting mr-2"></i>Misión del Alumno</h4>
+                                    <p class="text-slate-600 leading-relaxed">Diseñar un instrumento corporativo riguroso que capte <em>Leads</em> (prospectos de ventas). El formulario debe evaluar áreas críticas como flujo de caja, control de inventarios y contingencias laborales.</p>
+                                </div>
+                                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-3">Requisitos de Diseño (Forms)</h4>
+                                    <ul class="list-disc pl-5 text-slate-700 space-y-2">
+                                        <li><strong>Técnica:</strong> Uso intensivo de <strong>Cuadrícula de varias opciones</strong> para evaluar procesos de 1 a 5.</li>
+                                        <li><strong>Validación:</strong> Exigir correos corporativos (configurar validación de respuesta de texto para formato email).</li>
+                                        <li><strong>Entregable:</strong> En Sheets, el alumno debe aplicar formato condicional a las respuestas para colorear en rojo a las empresas con más riesgo, y redactar 1 "Propuesta de Servicios" para el peor caso.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
+                                    <h4 class="font-bold text-blue-900 mb-2"><i class="fas fa-lightbulb mr-2 text-blue-600"></i>Tip Docente</h4>
+                                    <p class="text-sm text-blue-800">Este ejercicio enseña a usar Forms como un "Lead Magnet" (imán de clientes) de marketing B2B, sacando al Forms del ámbito puramente académico.</p>
+                                </div>
+                                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 text-slate-300">
+                                    <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider"><i class="fas fa-table mr-2"></i>Ejemplo de Cuadrícula</h4>
+                                    <p class="text-sm italic mb-2">"Evalúe la salud de los siguientes procesos del 1 (Pésimo) al 5 (Excelente):"</p>
+                                    <table class="w-full text-xs text-center border-collapse">
+                                        <tr><th class="border border-slate-600 p-1 text-left">Proceso</th><th class="border border-slate-600 p-1">1</th><th class="border border-slate-600 p-1">...</th><th class="border border-slate-600 p-1">5</th></tr>
+                                        <tr><td class="border border-slate-600 p-1 text-left">Conciliación Bancaria</td><td class="border border-slate-600 p-1">O</td><td class="border border-slate-600 p-1"></td><td class="border border-slate-600 p-1">O</td></tr>
+                                        <tr><td class="border border-slate-600 p-1 text-left">Control Inventario</td><td class="border border-slate-600 p-1">O</td><td class="border border-slate-600 p-1"></td><td class="border border-slate-600 p-1">O</td></tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DERECHO ================= -->
+        <section id="derecho" class="mb-24 pt-8">
+            <div class="flex items-center mb-10 border-b-2 border-slate-200 pb-4">
+                <div class="bg-law/10 p-4 rounded-xl mr-5">
+                    <i class="fas fa-balance-scale text-4xl text-law"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900">Derecho y Ciencias Jurídicas</h2>
+                    <p class="text-slate-500 mt-1">LegalTech, startups y prevención de contingencias.</p>
+                </div>
+            </div>
+            
+            <div class="space-y-10">
+                <!-- Derecho: Básico -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden">
+                    <div class="border-b border-slate-100 px-8 py-5 flex justify-between items-center bg-slate-50">
+                        <h3 class="text-xl font-bold text-slate-800">4. Asesoría legal para Creadores de Contenido (Influencers)</h3>
+                        <span class="bg-basic/10 text-basic border border-basic/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Básico</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-2 space-y-6">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-briefcase text-law mr-2"></i>Contexto Real</h4>
+                                    <p class="text-slate-600 leading-relaxed">El mercado de Influencers, Youtubers y Streamers mueve millones. Sin embargo, firman contratos con marcas sin leerlos, regalando derechos de imagen o aceptando cláusulas de exclusividad abusivas. Quieres abrir un despacho llamado "CreatorLaw" especializado en esta nueva economía.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-bullseye text-law mr-2"></i>Misión del Alumno</h4>
+                                    <p class="text-slate-600 leading-relaxed">Traducir el "abogadoñol" (lenguaje jurídico complejo) a preguntas simples para jóvenes creadores, averiguando cuántos han tenido problemas de impagos por parte de marcas y cuánto pagarían por una revisión de contrato express por WhatsApp.</p>
+                                </div>
+                                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-3">Requisitos de Diseño (Forms)</h4>
+                                    <ul class="list-disc pl-5 text-slate-700 space-y-2">
+                                        <li><strong>Tono de voz:</strong> Juvenil, directo, "cero burocracia".</li>
+                                        <li><strong>Técnica:</strong> Mínimo 8 preguntas usando <strong>Varias Opciones</strong> y <strong>Casillas</strong> para los "malos ratos" pasados con marcas.</li>
+                                        <li><strong>Muestra:</strong> 15 personas que manejen cuentas de marca personal, tiendas de Instagram o streamers.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
+                                    <h4 class="font-bold text-blue-900 mb-2"><i class="fas fa-lightbulb mr-2 text-blue-600"></i>Tip Docente</h4>
+                                    <p class="text-sm text-blue-800">El desafío principal aquí es la <strong>empatía y la redacción</strong>. Penalice el uso de jerga jurídica innecesaria en la encuesta.</p>
+                                </div>
+                                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 text-slate-300">
+                                    <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider"><i class="fas fa-pen-square mr-2"></i>Ejemplo de Pregunta</h4>
+                                    <p class="text-sm italic mb-2">"¿Alguna vez te ha pasado esto al colaborar con una marca? (Elige las que apliquen)"</p>
+                                    <ul class="text-sm space-y-1 pl-2 border-l-2 border-slate-600">
+                                        <li>☑️ Me pagaron meses tarde.</li>
+                                        <li>☑️ Usaron mi video para anuncios sin pagarme extra.</li>
+                                        <li>☑️ Me pidieron exclusividad de por vida.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Derecho: Intermedio -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden">
+                    <div class="border-b border-slate-100 px-8 py-5 flex justify-between items-center bg-slate-50">
+                        <h3 class="text-xl font-bold text-slate-800">5. Conflictos Laborales en la era del Teletrabajo</h3>
+                        <span class="bg-intermediate/10 text-intermediate border border-intermediate/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Intermedio</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-2 space-y-6">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-briefcase text-law mr-2"></i>Contexto Real</h4>
+                                    <p class="text-slate-600 leading-relaxed">El trabajo remoto ha difuminado los límites de la jornada laboral. Empleadores escriben por WhatsApp a las 10 PM ("Derecho a la desconexión digital") o contratan bajo modalidades informales internacionales evadiendo beneficios sociales. Quieres ofrecer servicios de Mediación y Regularización Laboral.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-bullseye text-law mr-2"></i>Misión del Alumno</h4>
+                                    <p class="text-slate-600 leading-relaxed">Crear una encuesta de clima legal anónima con dos perspectivas distintas (jefe vs. empleado) para mapear el riesgo real de demandas en empresas modernas.</p>
+                                </div>
+                                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-3">Requisitos de Diseño (Forms)</h4>
+                                    <ul class="list-disc pl-5 text-slate-700 space-y-2">
+                                        <li><strong>Lógica de Ramificación obligatoria:</strong> "¿Cuál es tu rol?": <strong>Empleado/Freelancer</strong> (va a sección de abusos y estrés) vs. <strong>Dueño/Líder RRHH</strong> (va a sección de miedo a demandas y desconocimiento legal).</li>
+                                        <li><strong>Técnica:</strong> Usar <strong>Escala lineal</strong> para medir el agotamiento (Burnout legal).</li>
+                                        <li><strong>Muestra:</strong> 20 personas en modalidad remota o híbrida.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
+                                    <h4 class="font-bold text-blue-900 mb-2"><i class="fas fa-lightbulb mr-2 text-blue-600"></i>Tip Docente</h4>
+                                    <p class="text-sm text-blue-800">Este formato de "Doble Cara" es excelente para tesis. El alumno debe aprender a formular preguntas neutrales que no induzcan respuestas emocionales sesgadas.</p>
+                                </div>
+                                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 text-slate-300">
+                                    <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider"><i class="fas fa-lock mr-2"></i>Asegurando Anonimato</h4>
+                                    <p class="text-sm mb-2">Para garantizar honestidad sobre temas laborales, el alumno debe ir a <span class="text-white font-semibold">Configuración de Forms -> Respuestas</span> y desactivar <em>"Recopilar direcciones de correo electrónico"</em>.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Derecho: Avanzado -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden">
+                    <div class="border-b border-slate-100 px-8 py-5 flex justify-between items-center bg-slate-50">
+                        <h3 class="text-xl font-bold text-slate-800">6. Auditoría de Protección de Datos (Compliance en E-commerce)</h3>
+                        <span class="bg-advanced/10 text-advanced border border-advanced/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Avanzado</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-2 space-y-6">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-briefcase text-law mr-2"></i>Contexto Real</h4>
+                                    <p class="text-slate-600 leading-relaxed">Cualquier tienda virtual que venda en Europa o Latinoamérica maneja tarjetas de crédito, emails y preferencias. La mayoría no tiene Políticas de Privacidad adaptadas (GDPR o leyes locales), arriesgándose a multas millonarias. Quieres vender un servicio "LegalTech" de adecuación normativa exprés.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-bullseye text-law mr-2"></i>Misión del Alumno</h4>
+                                    <p class="text-slate-600 leading-relaxed">Construir una herramienta interactiva de <em>Autodiagnóstico de Compliance</em> que exponga las carencias legales del e-commerce frente al propio dueño de la tienda.</p>
+                                </div>
+                                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-3">Requisitos de Diseño (Forms)</h4>
+                                    <ul class="list-disc pl-5 text-slate-700 space-y-2">
+                                        <li><strong>Técnica:</strong> Usar <strong>Cuadrículas de varias opciones</strong> para listar obligaciones legales (ej. "Banner de cookies visible", "Casilla de aceptación no pre-marcada").</li>
+                                        <li><strong>Validación:</strong> Pedir el enlace (URL) de la tienda validando que sea formato "URL" en respuesta corta.</li>
+                                        <li><strong>Entregable:</strong> Redactar un reporte simulando enviar un correo al peor calificado advirtiéndole del riesgo de multas.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
+                                    <h4 class="font-bold text-blue-900 mb-2"><i class="fas fa-lightbulb mr-2 text-blue-600"></i>Tip Docente</h4>
+                                    <p class="text-sm text-blue-800">El enfoque es la monetización del conocimiento. El formulario debe generar ansiedad comercial positiva ("Necesito arreglar esto ya, contrataré a este abogado").</p>
+                                </div>
+                                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 text-slate-300">
+                                    <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider"><i class="fas fa-check-square mr-2"></i>Ejemplo Técnico</h4>
+                                    <p class="text-sm italic mb-2">"En la página de registro/checkout de tu tienda, ¿cómo obtienes el consentimiento del usuario?"</p>
+                                    <ul class="text-sm space-y-1 pl-2 border-l-2 border-slate-600">
+                                        <li>🔘 La casilla de 'Acepto términos' viene marcada por defecto. <span class="text-red-400 font-bold">(Ilegal)</span></li>
+                                        <li>🔘 El usuario debe marcarla manualmente. <span class="text-green-400 font-bold">(Legal)</span></li>
+                                        <li>🔘 No tengo términos y condiciones. <span class="text-red-400 font-bold">(Alto Riesgo)</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= INGENIERÍA AMBIENTAL ================= -->
+        <section id="ambiental" class="mb-24 pt-8">
+            <div class="flex items-center mb-10 border-b-2 border-slate-200 pb-4">
+                <div class="bg-environmental/10 p-4 rounded-xl mr-5">
+                    <i class="fas fa-leaf text-4xl text-environmental"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900">Ingeniería y Gestión Ambiental</h2>
+                    <p class="text-slate-500 mt-1">Economía circular, sostenibilidad y análisis ESG.</p>
+                </div>
+            </div>
+            
+            <div class="space-y-10">
+                <!-- Ambiental: Básico -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden">
+                    <div class="border-b border-slate-100 px-8 py-5 flex justify-between items-center bg-slate-50">
+                        <h3 class="text-xl font-bold text-slate-800">7. Mercado vs Greenwashing en el Consumo Diario</h3>
+                        <span class="bg-basic/10 text-basic border border-basic/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Básico</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-2 space-y-6">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-briefcase text-environmental mr-2"></i>Contexto Real</h4>
+                                    <p class="text-slate-600 leading-relaxed">Quieres crear envases biodegradables a base de hongos/algas para la comida rápida (delivery). Todo el mundo "dice" que le importa el planeta en las encuestas tradicionales, pero en la práctica prefieren pagar 50 centavos menos por el plástico (esto se llama sesgo de deseabilidad social). Necesitas descubrir la verdad.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-bullseye text-environmental mr-2"></i>Misión del Alumno</h4>
+                                    <p class="text-slate-600 leading-relaxed">Diseñar un formulario visual que ponga a las personas en escenarios reales de compra (trade-off) para medir su verdadera disposición a pagar el "premio verde" (costo extra).</p>
+                                </div>
+                                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-3">Requisitos de Diseño (Forms)</h4>
+                                    <ul class="list-disc pl-5 text-slate-700 space-y-2">
+                                        <li><strong>Elemento Visual:</strong> Obligatorio insertar <strong>imágenes</strong> en las opciones de respuesta (Ej. Foto de táper de Tecnopor vs Táper Biodegradable con su precio).</li>
+                                        <li><strong>Técnica:</strong> Escalas de Likert para medir importancia del impacto ambiental frente al precio.</li>
+                                        <li><strong>Muestra:</strong> 20 personas que pidan delivery frecuentemente.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
+                                    <h4 class="font-bold text-blue-900 mb-2"><i class="fas fa-lightbulb mr-2 text-blue-600"></i>Tip Docente</h4>
+                                    <p class="text-sm text-blue-800">Las imágenes en Forms rompen la monotonía y hacen que la decisión sea intuitiva (revelando el sesgo real del consumidor).</p>
+                                </div>
+                                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 text-slate-300">
+                                    <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider"><i class="fas fa-image mr-2"></i>Ejemplo Visual</h4>
+                                    <p class="text-sm italic mb-2">"Pides una hamburguesa que cuesta $10. Tienes que elegir el empaque:"</p>
+                                    <div class="grid grid-cols-2 gap-2 mt-2">
+                                        <div class="border border-slate-600 p-2 rounded text-center text-xs">
+                                            [Foto Plástico] <br> Gratis
+                                        </div>
+                                        <div class="border border-slate-600 p-2 rounded text-center text-xs">
+                                            [Foto Biodegradable] <br> + $1.00 adicional
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ambiental: Avanzado -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden">
+                    <div class="border-b border-slate-100 px-8 py-5 flex justify-between items-center bg-slate-50">
+                        <h3 class="text-xl font-bold text-slate-800">9. Consultoría ESG y Huella de Carbono Industrial</h3>
+                        <span class="bg-advanced/10 text-advanced border border-advanced/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Avanzado</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-2 space-y-6">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-briefcase text-environmental mr-2"></i>Contexto Real</h4>
+                                    <p class="text-slate-600 leading-relaxed">Las grandes marcas ahora exigen a sus pequeños proveedores que cumplan normas ambientales (Criterios ESG) para no sacarlos de la cadena de suministro. Tu consultora quiere ayudar a las fábricas locales a medir su huella de carbono, pero el proceso suele ser tedioso.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-bullseye text-environmental mr-2"></i>Misión del Alumno</h4>
+                                    <p class="text-slate-600 leading-relaxed">Diseñar un formulario técnico tipo "Onboarding de Cliente" que automatice la recopilación de datos duros (consumo de energía, agua, gestión de residuos) de manera profesional y segura.</p>
+                                </div>
+                                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-3">Requisitos de Diseño (Forms)</h4>
+                                    <ul class="list-disc pl-5 text-slate-700 space-y-2">
+                                        <li><strong>Subida de Archivos:</strong> Exigir que suban una foto/PDF del último recibo de luz de la empresa para probar el uso de la funcionalidad.</li>
+                                        <li><strong>Validación estricta:</strong> Los consumos mensuales (KW/h, Metros cúbicos) deben restringirse solo a "Números mayores que 0" usando validación de respuesta corta.</li>
+                                        <li><strong>Muestra:</strong> 5-10 gerentes de operaciones, administradores o dueños de fábricas/talleres.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
+                                    <h4 class="font-bold text-blue-900 mb-2"><i class="fas fa-lightbulb mr-2 text-blue-600"></i>Tip Docente</h4>
+                                    <p class="text-sm text-blue-800">Recuerde que para usar la opción "Subir Archivos", los encuestados deberán iniciar sesión con una cuenta de Google. Adviértalo a sus alumnos.</p>
+                                </div>
+                                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 text-slate-300">
+                                    <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider"><i class="fas fa-cogs mr-2"></i>Validación de Datos</h4>
+                                    <p class="text-sm italic mb-2">"Indique el consumo eléctrico promedio mensual de su planta principal (en kW/h):"</p>
+                                    <div class="bg-slate-900 p-2 text-xs font-mono rounded border border-slate-600">
+                                        [ Respuesta corta ]<br>
+                                        <span class="text-slate-400">Restricciones aplicadas:</span><br>
+                                        <span class="text-green-400">↳ Debe ser Número</span><br>
+                                        <span class="text-green-400">↳ Mayor que 0</span><br>
+                                        <span class="text-red-400">↳ Mensaje error: "Por favor, ingrese solo números sin comas"</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ENFERMERÍA ================= -->
+        <section id="enfermeria" class="mb-16 pt-8">
+            <div class="flex items-center mb-10 border-b-2 border-slate-200 pb-4">
+                <div class="bg-nursing/10 p-4 rounded-xl mr-5">
+                    <i class="fas fa-user-nurse text-4xl text-nursing"></i>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900">Enfermería y Ciencias de la Salud</h2>
+                    <p class="text-slate-500 mt-1">Salud ocupacional, telemedicina y cuidado especializado domiciliario.</p>
+                </div>
+            </div>
+            
+            <div class="space-y-10">
+                <!-- Enfermería: Intermedio -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden">
+                    <div class="border-b border-slate-100 px-8 py-5 flex justify-between items-center bg-slate-50">
+                        <h3 class="text-xl font-bold text-slate-800">11. Servicio Integral Domiciliario para Alzheimer y Demencia</h3>
+                        <span class="bg-intermediate/10 text-intermediate border border-intermediate/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Intermedio</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-2 space-y-6">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-briefcase text-nursing mr-2"></i>Contexto Real</h4>
+                                    <p class="text-slate-600 leading-relaxed">Con el envejecimiento poblacional, los familiares cuidadores están experimentando un "burnout" extremo. Quieres crear una agencia de Cuidados Domiciliarios Especializados. Sabes que el precio es una barrera, pero la "confianza" en meter a un extraño a casa es una barrera aún mayor.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-bullseye text-nursing mr-2"></i>Misión del Alumno</h4>
+                                    <p class="text-slate-600 leading-relaxed">Perfilar al "cliente ideal" (hijos que toman la decisión financiera) y diseñar rutas lógicas para entender qué credenciales de la enfermera valoran más (cámaras, certificaciones, recomendaciones).</p>
+                                </div>
+                                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-3">Requisitos de Diseño (Forms)</h4>
+                                    <ul class="list-disc pl-5 text-slate-700 space-y-2">
+                                        <li><strong>Lógica de Secciones:</strong> Dividir a quienes "Cuidan solos a su familiar" vs. "Ya contratan a alguien técnico". Las objeciones de ambos grupos son distintas.</li>
+                                        <li><strong>Sensibilidad:</strong> Usar lenguaje empático en las descripciones de las preguntas, validando el esfuerzo del familiar.</li>
+                                        <li><strong>Muestra:</strong> 20 personas con familiares dependientes mayores de 65 años.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
+                                    <h4 class="font-bold text-blue-900 mb-2"><i class="fas fa-lightbulb mr-2 text-blue-600"></i>Tip Docente</h4>
+                                    <p class="text-sm text-blue-800">La salud es un tema íntimo. Enséñeles a usar el bloque inicial de "Descripción" del Formulario para establecer una promesa estricta de confidencialidad de datos antes de empezar.</p>
+                                </div>
+                                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 text-slate-300">
+                                    <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider"><i class="fas fa-shield-alt mr-2"></i>Midiendo Confianza</h4>
+                                    <p class="text-sm italic mb-2">"¿Qué te daría total tranquilidad al dejar a tu familiar con nuestro personal? (Ordena la importancia en la cuadrícula)"</p>
+                                    <ul class="text-sm space-y-1 pl-2 border-l-2 border-slate-600">
+                                        <li>- Acceso a cámara web en vivo por el celular.</li>
+                                        <li>- Verificación de antecedentes policiales.</li>
+                                        <li>- Reporte médico diario por WhatsApp.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enfermería: Avanzado -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200 overflow-hidden">
+                    <div class="border-b border-slate-100 px-8 py-5 flex justify-between items-center bg-slate-50">
+                        <h3 class="text-xl font-bold text-slate-800">12. B2B: Salud Ocupacional y el "Tech-Neck" en Oficinas</h3>
+                        <span class="bg-advanced/10 text-advanced border border-advanced/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Avanzado</span>
+                    </div>
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <div class="lg:col-span-2 space-y-6">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-briefcase text-nursing mr-2"></i>Contexto Real</h4>
+                                    <p class="text-slate-600 leading-relaxed">El sedentarismo digital está causando estragos: fatiga visual, síndrome del túnel carpiano y "Tech-Neck" (dolor cervical por pantallas). Las empresas pierden dinero por descansos médicos. Tu consultora ofrecerá Pausas Activas Virtuales y Auditoría Ergonómica a las áreas de RRHH.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-lg flex items-center mb-2"><i class="fas fa-bullseye text-nursing mr-2"></i>Misión del Alumno</h4>
+                                    <p class="text-slate-600 leading-relaxed">Crear un Cuestionario de Salud Laboral robusto. Los datos se usarán para generar un reporte que asuste (positivamente) al Gerente de RRHH mostrándole que el 80% de su personal está a punto de pedir descanso médico si no contratan tu servicio preventivo.</p>
+                                </div>
+                                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                    <h4 class="font-bold text-slate-800 mb-3">Requisitos de Diseño (Forms)</h4>
+                                    <ul class="list-disc pl-5 text-slate-700 space-y-2">
+                                        <li><strong>Técnica:</strong> Adaptar un test validado (ej. Cuestionario Nórdico de síntomas osteomusculares simplificado) usando <strong>Cuadrículas complejas</strong>.</li>
+                                        <li><strong>Variables clave:</strong> Horas frente a pantalla sin pausas, tipo de silla utilizada (desplegable), intensidad de dolor (1 al 10).</li>
+                                        <li><strong>Entregable de Análisis:</strong> Cruzar variables en Excel (Ej. Los que usan laptop sin soporte vs. nivel de dolor cervical) para armar un Pitch Deck de ventas.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
+                                    <h4 class="font-bold text-blue-900 mb-2"><i class="fas fa-lightbulb mr-2 text-blue-600"></i>Tip Docente</h4>
+                                    <p class="text-sm text-blue-800">Recalque que en B2B no se venden "masajes o estiramientos", se vende "reducción del ausentismo laboral". La encuesta debe capturar datos que demuestren esa pérdida de productividad.</p>
+                                </div>
+                                <div class="bg-slate-800 p-5 rounded-xl border border-slate-700 text-slate-300">
+                                    <h4 class="font-bold text-white mb-2 text-sm uppercase tracking-wider"><i class="fas fa-bone mr-2"></i>Mapeo Corporal</h4>
+                                    <p class="text-sm italic mb-2">"En los últimos 7 días, ¿con qué frecuencia ha sentido dolor o molestias en las siguientes zonas?"</p>
+                                    <table class="w-full text-[10px] text-center border-collapse">
+                                        <tr><th class="border border-slate-600 p-1">Zona</th><th class="border border-slate-600 p-1">Nunca</th><th class="border border-slate-600 p-1">A veces</th><th class="border border-slate-600 p-1">Diario</th></tr>
+                                        <tr><td class="border border-slate-600 p-1">Cuello / Nuca</td><td class="border border-slate-600 p-1">O</td><td class="border border-slate-600 p-1">O</td><td class="border border-slate-600 p-1">O</td></tr>
+                                        <tr><td class="border border-slate-600 p-1">Muñeca derecha</td><td class="border border-slate-600 p-1">O</td><td class="border border-slate-600 p-1">O</td><td class="border border-slate-600 p-1">O</td></tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-10 text-center border-t-4 border-slate-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-lg mb-2"><i class="fas fa-laptop-code mr-2 text-secondary"></i>Aprendizaje Basado en Retos</p>
+            <p class="text-sm">Diseñado para potenciar metodologías activas y el uso de datos en el aula universitaria moderna.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
